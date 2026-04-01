@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="search-container">
+    <h1>Product Search</h1>
+    <form method="post" class="search-form">
+        {% csrf_token %}
+        <div class="search-box">
+            <input type="text" name="search" placeholder="Search by name or description..." 
+                   value="{{ search_query }}" class="search-input">
+            <button type="submit" class="btn btn-search">Search</button>
+        </div>
+    </form>
+    
+    <div class="products-section">
+        <h2>Products ({{ products|length }})</h2>
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <h3>{{ product.name }}</h3>
+                    <div class="product-id">ID: {{ product.product_id }}</div>
+                    <p>{{ product.description }}</p>
+                </div>
+            {% empty %}
+                <p class="no-results">No products found matching your search.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
